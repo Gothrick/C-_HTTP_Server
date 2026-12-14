@@ -32,7 +32,7 @@ namespace SimpleHttpServer
             listener.Start();
             estEnCours = true;
 
-            Console.WriteLine("Le serveur est en marche !!");
+            Console.WriteLine("Serveur démarré.");
 
             while (estEnCours)
             {
@@ -46,7 +46,7 @@ namespace SimpleHttpServer
                     break; // Le serveur a été arrêté
                 }
 
-                Console.WriteLine("\nClient connecté !!!");
+                Console.WriteLine("\nClient connecté.");
 
                 // Un thread par client
                 Thread clientThread = new Thread(() => GererClient(client));
@@ -112,7 +112,7 @@ namespace SimpleHttpServer
                     {
                         reponse = new HttpResponse();
                         reponse.StatutCode = "400 Bad Request";
-                        reponse.SetBody("<h1>Requête invalide</h1>", "text/html");
+                        reponse.SetBody("<h1>Requête invalide</h1>", "text/html; charset=utf-8");
                     }
 
                     if (requete.newIdsession != null)
@@ -151,7 +151,7 @@ namespace SimpleHttpServer
             if (!formData.TryGetValue("nom", out string? nom) || string.IsNullOrWhiteSpace(nom))
             {
                 reponse.StatutCode = "400 Bad Request";
-                reponse.SetBody("<html><body><h1>Le champ « nom » est requis</h1></body></html>", "text/html");
+                reponse.SetBody("<html><body><h1>Le champ « nom » est requis</h1></body></html>", "text/html; charset=utf-8");
                 return reponse;
             }
 
@@ -207,7 +207,7 @@ namespace SimpleHttpServer
             {
                 Console.WriteLine("\nChemin refusé (hors de wwwroot).");
                 response.StatutCode = "403 Forbidden";
-                response.SetBody("<html><body><h1>403 - Accès refusé</h1></body></html>", "text/html");
+                response.SetBody("<html><body><h1>403 - Accès refusé</h1></body></html>", "text/html; charset=utf-8");
                 return response;
             }
 
@@ -215,7 +215,7 @@ namespace SimpleHttpServer
             {
                 Console.WriteLine("\nFichier non trouvé.");
                 response.StatutCode = "404 Not Found";
-                response.SetBody("<html><body><h1>404 - Fichier non trouvé</h1></body></html>", "text/html");
+                response.SetBody("<html><body><h1>404 - Fichier non trouvé</h1></body></html>", "text/html; charset=utf-8");
                 return response;
             }
 

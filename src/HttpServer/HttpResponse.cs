@@ -73,7 +73,7 @@ namespace SimpleHttpServer
                 StatutCode = $"{code} {message}"
             };
             string errorHtml = $"<html><body><h1>{code} - {message}</h1></body></html>";
-            response.SetBody(errorHtml, "text/html");
+            response.SetBody(errorHtml, "text/html; charset=utf-8");
             response.Envoyer(stream);
         }
     }

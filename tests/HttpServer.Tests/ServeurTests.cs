@@ -1,4 +1,4 @@
-﻿using System.IO.Compression;
+using System.IO.Compression;
 using System.Net;
 using System.Net.Sockets;
 using System.Text;
@@ -7,7 +7,7 @@ using SimpleHttpServer;
 namespace HttpServer.Tests;
 
 /// <summary>
-/// DÃ©marre un vrai serveur sur un port libre, avec un dossier wwwroot temporaire.
+/// Démarre un vrai serveur sur un port libre, avec un dossier wwwroot temporaire.
 /// </summary>
 public sealed class ServeurFixture : IDisposable
 {
@@ -39,7 +39,7 @@ public sealed class ServeurFixture : IDisposable
         Directory.Delete(dossier, recursive: true);
     }
 
-    /// <summary>Envoie une requÃªte brute et lit toute la rÃ©ponse (le serveur ferme la connexion).</summary>
+    /// <summary>Envoie une requête brute et lit toute la réponse (le serveur ferme la connexion).</summary>
     public Reponse Envoyer(string requeteBrute)
     {
         using var client = new TcpClient("127.0.0.1", Port);
@@ -118,6 +118,8 @@ public class ServeurTests : IClassFixture<ServeurFixture>
         var reponse = serveur.Get("/absent.html");
 
         Assert.Equal("HTTP/1.1 404 Not Found", reponse.Statut);
+        // La page d'erreur contient des accents : le charset doit être annoncé.
+        Assert.Equal("text/html; charset=utf-8", reponse.Entetes["Content-Type"]);
     }
 
     [Theory]
