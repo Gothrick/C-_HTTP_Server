@@ -21,9 +21,8 @@ A small HTTP/1.1 web server written from scratch in C#, directly on top of TCP s
 - **Compression.** Gzip or Brotli, chosen from the client's `Accept-Encoding` header.
 - **One thread per connection**, with a read timeout so idle connections don't pile up.
 - **Safe output.** Visitor input is HTML-encoded before it is placed in a page.
-- **Optional custom header.** Set the `X_STUDENT_ID` environment variable to add an `X-Etudiant-ID` header to every response.
 
-The code, its comments and the served page are in French (the language of the course); this README is in English.
+The code, its comments and the served page are in French (the language it was first written in); this README is in English.
 
 ## Run it
 
@@ -96,7 +95,7 @@ This is a learning project, not a production server. It supports only `GET` and 
 
 ## About this project
 
-The server started as a networking course lab at Cégep de Saint-Jean-sur-Richelieu. Since the original submission it has been reorganized into a solution with tests, and these problems were fixed:
+The server started as a networking course lab. Since the original submission it has been reorganized into a solution with tests, and these problems were fixed:
 
 - Path traversal: `GET /../file` could read files outside `wwwroot/`.
 - Reflected HTML in the greeting page (the visitor's name is now encoded).
@@ -105,4 +104,4 @@ The server started as a networking course lab at Cégep de Saint-Jean-sur-Richel
 - POST bodies split across several TCP reads were truncated.
 - Error pages contained accented text but were sent without a `charset`, so browsers could garble it.
 - A missing form field crashed the request, and `+` in form values was not decoded.
-- The server depended on the working directory, and a student number was hard-coded in a response header (now the optional `X_STUDENT_ID` variable).
+- The server depended on the working directory, and a lab-specific identifier was hard-coded in a response header (removed).

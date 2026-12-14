@@ -42,12 +42,6 @@ namespace SimpleHttpServer
 
                 writer.WriteLine($"HTTP/1.1 {StatutCode}");
 
-                // En-tête personnalisé du laboratoire : défini par la variable
-                // d'environnement X_STUDENT_ID, absent si elle n'est pas définie.
-                string? idEtudiant = Environment.GetEnvironmentVariable("X_STUDENT_ID");
-                if (!string.IsNullOrWhiteSpace(idEtudiant))
-                    Headers["X-Etudiant-ID"] = idEtudiant;
-
                 Headers["Server"] = "Serveur";
                 Headers["Connection"] = "close";
 
